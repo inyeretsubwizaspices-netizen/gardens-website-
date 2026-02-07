@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardens – Your Gardening Journey</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; color: #2d2d2d; background: #fafcf8; }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #194d19, #2e8b57); color: white; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-size: 2rem; font-weight: 800; letter-spacing: -1px; }
+        nav ul { display: flex; gap: 32px; list-style: none; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; cursor: pointer; }
+        nav a:hover, nav a.active { color: #ffeb3b; }
+        .menu-toggle { display: none; font-size: 2rem; cursor: pointer; }
+        .page-section { display: none; padding: 80px 0; min-height: 200vh; }
+        .page-section.active { display: block; }
+        #home { background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://c8.alamy.com/comp/2JE9MKM/portrait-of-smiling-african-man-farmer-holding-a-crate-of-fresh-plant-at-plantation-in-industrial-greenhouse-2JE9MKM.jpg') center/cover no-repeat; color: white; text-align: center; padding: 220px 20px 160px; }
+        #home h1 { font-size: 4.2rem; margin-bottom: 24px; text-shadow: 0 3px 12px rgba(0,0,0,0.6); }
+        .btn { display: inline-block; padding: 16px 36px; border-radius: 50px; font-weight: bold; cursor: pointer; margin: 10px; transition: all 0.3s; background: #ffeb3b; color: #1a4d1a; }
+        .btn:hover { background: #ffe082; transform: translateY(-4px); }
+        h2 { text-align: center; color: #1a4d1a; font-size: 3rem; margin-bottom: 50px; position: relative; }
+        h2::after { content: ''; width: 100px; height: 5px; background: #ffeb3b; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; margin-bottom: 80px; }
+        .card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); transition: all 0.35s ease; cursor: pointer; }
+        .card:hover { transform: translateY(-12px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+        .card img { width: 100%; height: 240px; object-fit: cover; }
+        .card-content { padding: 28px; }
+        .card h3 { margin-bottom: 16px; color: #1a4d1a; }
+        .expandable { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .card.active .expandable { max-height: 500px; }
+        form { max-width: 720px; margin: 0 auto 80px; background: white; padding: 50px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        input, textarea { width: 100%; padding: 16px; margin: 14px 0; border: 1px solid #d0d0d0; border-radius: 8px; font-size: 1.05rem; }
+        button[type="submit"] { background: #1a4d1a; color: white; border: none; padding: 16px 40px; border-radius: 50px; font-size: 1.15rem; cursor: pointer; transition: background 0.3s; }
+        button[type="submit"]:hover { background: #2e8b57; }
+        .content-block { margin: 60px 0; padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+        .content-block img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 30px; }
+        footer { background: #1a4d1a; color: white; text-align: center; padding: 60px 20px 40px; }
+        #backToTop { position: fixed; bottom: 30px; right: 30px; background: #ffeb3b; color: #1a4d1a; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        #backToTop.show { opacity: 1; visibility: visible; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav ul { position: absolute; top: 100%; left: 0; right: 0; background: #1a4d1a; flex-direction: column; padding: 20px; display: none; }
+            nav ul.active { display: flex; }
+            #home h1 { font-size: 2.8rem; }
+            .grid { grid-template-columns: 1fr; }
+            .page-section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">Gardens</div>
+            <ul id="nav-menu">
+                <li><a data-page="home" class="active">Home</a></li>
+                <li><a data-page="about">About</a></li>
+                <li><a data-page="services">Services</a></li>
+                <li><a data-page="products">Boxes</a></li>
+                <li><a data-page="advice">Advice</a></li>
+                <li><a data-page="contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+        </nav>
+    </div>
+</header>
+
+<!-- Home -->
+<section id="home" class="page-section active">
+    <div class="container">
+        <h1>Start Your Gardening Journey Today</h1>
+        <p>Fresh, sustainable, beginner-friendly boxes delivered to your door — plus expert advice, community events, and inspiration from gardeners worldwide.</p>
+        <button class="btn" data-page="products">Shop Boxes</button>
+        <button class="btn" data-page="advice" style="background:#2e8b57; color:white;">Get Free Tips</button>
+
+        <div class="content-block" style="margin-top:80px;">
+            <img src="https://c8.alamy.com/comp/2JE9MKM/portrait-of-smiling-african-man-farmer-holding-a-crate-of-fresh-plant-at-plantation-in-industrial-greenhouse-2JE9MKM.jpg" alt="Professional African male gardener smiling while holding crate of fresh plants in modern greenhouse" loading="lazy">
+            <h2>Welcome to Gardens</h2>
+            <p>At Gardens, we believe everyone can cultivate their own green oasis. Whether you're a complete beginner or a seasoned enthusiast, our resources and products are designed to help you succeed. Scroll down to explore more about our story, tips, and community.</p>
+            <p>Our company was founded in Kigali, inspired by the vibrant local agriculture scene. We operate across Europe, Asia, and New Zealand, bringing global insights to your backyard.</p>
+        </div>
+
+        <div class="content-block">
+            <h3>Why Choose Us?</h3>
+            <p>We focus on sustainability, using eco-friendly packaging and partnering with diverse farmers. Our boxes reduce food waste by featuring "wonky" produce that's perfectly good but rejected by supermarkets.</p>
+            <img src="https://images.immediate.co.uk/production/volatile/sites/30/2022/01/Oddbox-image-948d40d.jpg" alt="Professional display of wonky vegetable subscription box with colorful produce" loading="lazy">
+            <p>Join our community of over 10,000 gardeners who have transformed their spaces with our help. From urban balconies to rural allotments, we've got you covered.</p>
+        </div>
+
+        <div class="content-block">
+            <h3>Get Started Today</h3>
+            <p>Browse our sections using the navigation above, or keep scrolling for more inspiration. Remember, gardening is a journey – start small and watch your skills grow!</p>
+            <img src="https://c8.alamy.com/comp/2RGXDJJ/smile-greenhouse-and-black-woman-on-farm-with-vegetables-in-sustainable-business-nature-and-sunshine-agriculture-garden-and-happy-female-farmer-in-2RGXDJJ.jpg" alt="Professional Black female gardener smiling with fresh vegetable harvest in greenhouse" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="page-section">
+    <div class="container">
+        <h2>Who We Are</h2>
+        <p>Gardens is dedicated to making gardening joyful and accessible for everyone. We partner with talented growers — including many Black farmers — across Europe, Asia, and New Zealand to deliver quality products and share knowledge.</p>
+      
+        <div class="grid" style="margin:60px 0;">
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://thumbs.dreamstime.com/b/black-farmer-holding-crate-full-vegetables-greenhouse-smiling-high-quality-photo-302760417.jpg" alt="Professional Black farmer smiling while holding crate of fresh vegetables in greenhouse" loading="lazy">
+                <div class="card-content"><h3>Community First</h3><p>Supporting diverse & local growers</p><div class="expandable"><p>We collaborate with farmers from various backgrounds to ensure inclusivity in agriculture.</p></div></div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://c8.alamy.com/comp/2JE9MKM/portrait-of-smiling-african-man-farmer-holding-a-crate-of-fresh-plant-at-plantation-in-industrial-greenhouse-2JE9MKM.jpg" alt="Professional African male gardener holding crate of plants in industrial greenhouse" loading="lazy">
+                <div class="card-content"><h3>Eco-Friendly</h3><p>Low-waste & sustainable practices</p><div class="expandable"><p>All our products are sourced responsibly to minimize environmental impact.</p></div></div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://c8.alamy.com/comp/2RGXDJJ/smile-greenhouse-and-black-woman-on-farm-with-vegetables-in-sustainable-business-nature-and-sunshine-agriculture-garden-and-happy-female-farmer-in-2RGXDJJ.jpg" alt="Professional Black female gardener proudly holding vegetable crate in greenhouse" loading="lazy">
+                <div class="card-content"><h3>Education Focused</h3><p>Helping beginners & experts grow</p><div class="expandable"><p>Our resources cater to all skill levels for continuous learning.</p></div></div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>Our History</h3>
+            <p>Founded in 2015, Gardens started as a small online blog and has grown into a full-service gardening platform. We've expanded our operations to serve customers worldwide.</p>
+            <img src="https://thumbs.dreamstime.com/b/african-american-greenhouse-worker-holding-crate-fresh-lettuce-pointing-laptop-screen-checking-online-orders-farmer-254715693.jpg" alt="Professional African-American gardener checking orders with laptop and fresh lettuce crate" loading="lazy">
+            <p>Our team includes horticulturists, web developers, and customer service experts passionate about green living.</p>
+        </div>
+
+        <div class="content-block">
+            <h3>Our Mission</h3>
+            <p>To empower individuals to connect with nature, promote biodiversity, and foster sustainable living through accessible gardening solutions.</p>
+            <img src="https://c8.alamy.com/comp/2JJGXR1/medium-portrait-of-young-black-man-and-hispanic-woman-working-on-farm-standing-in-greenhouse-with-box-of-vegetables-looking-at-camera-2JJGXR1.jpg" alt="Professional young Black gardener with colleague holding vegetable box in greenhouse" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="page-section">
+    <div class="container">
+        <h2>Our Services & Activities</h2>
+        <div class="grid">
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://gardenerspath.com/wp-content/uploads/2022/10/Gardener-Using-a-Journal-to-Plan-Plantings.jpg" alt="Professional gardener writing in planning journal with tools around" loading="lazy">
+                <div class="card-content">
+                    <h3>Monthly Checklist & Plant Diary</h3>
+                    <p>Seasonal tasks and progress tracking tools.</p>
+                    <div class="expandable"><p>Our interactive diary helps you log growth, weather effects, and harvest yields for better planning.</p></div>
+                </div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://www.shutterstock.com/shutterstock/photos/2603758597/display_1500/stock-photo-black-woman-farmer-and-tablet-in-greenhouse-plants-and-inspection-for-growth-app-and-quality-2603758597.jpg" alt="Professional Black female gardener using tablet for inspection in greenhouse" loading="lazy">
+                <div class="card-content">
+                    <h3>Live Online Advice Talks</h3>
+                    <p>Expert sessions with live Q&A.</p>
+                    <div class="expandable"><p>Join weekly webinars on topics like pest control and seasonal planting.</p></div>
+                </div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://thumbs.dreamstime.com/b/black-farmer-holding-crate-full-vegetables-greenhouse-smiling-high-quality-photo-302760417.jpg" alt="Professional gardener preparing harvest display for photo competition" loading="lazy">
+                <div class="card-content">
+                    <h3>Photographic Competitions</h3>
+                    <p>Show your garden — win prizes!</p>
+                    <div class="expandable"><p>Monthly themes with entries judged by our expert panel.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>More Services</h3>
+            <p>We also offer virtual garden tours, allotment planning tools, and seasonal surveys to gather community insights.</p>
+            <img src="https://thumbs.dreamstime.com/b/friendly-african-american-woman-harvesting-fresh-vegetables-rooftop-greenhouse-garden-fashionable-black-female-gardener-89548757.jpg" alt="Professional Black female gardener harvesting fresh vegetables in rooftop greenhouse" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="page-section">
+    <div class="container">
+        <h2>Our Gardening Boxes</h2>
+        <div class="grid">
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://images.immediate.co.uk/production/volatile/sites/30/2022/01/Oddbox-image-948d40d.jpg" alt="Professional display of wonky vegetable subscription box contents" loading="lazy">
+                <div class="card-content">
+                    <h3>Oddbox</h3>
+                    <p>Wonky veggies, weekly delivery, seeds.</p>
+                    <div class="expandable"><p>From €18.99/week. Includes blog access and recipes.</p></div>
+                </div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://images.immediate.co.uk/production/volatile/sites/10/2023/06/2048-1365-gw-best-subscription-boxes-Flourishy-0dc1158.png?quality=90&fit=700,466" alt="Professional gardener showcasing Flourish box tools and seeds" loading="lazy">
+                <div class="card-content">
+                    <h3>Flourish</h3>
+                    <p>Quarterly: seeds, trays, watering can, soap.</p>
+                    <div class="expandable"><p>€89/year. Perfect for seasonal starters.</p></div>
+                </div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://lovelygreens.com/wp-content/uploads/wildflower-cottage-garden-1.jpg" alt="Professional wildflower meadow garden design" loading="lazy">
+                <div class="card-content">
+                    <h3>Cottage</h3>
+                    <p>Monthly wildflowers, fact cards, markers.</p>
+                    <div class="expandable"><p>€24.99/month. Attract pollinators easily.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>Custom Options</h3>
+            <p>Create personalized boxes for gifts or corporate events. Contact us for details.</p>
+            <img src="https://static.independent.co.uk/2023/10/27/14/Oddbox.png" alt="Professional custom produce box arrangement" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- Advice -->
+<section id="advice" class="page-section">
+    <div class="container">
+        <h2>Gardening Advice & Tips</h2>
+        <div class="grid">
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://images.immediate.co.uk/production/volatile/sites/10/2018/03/2048x1365-Gardening-for-beginners-series-how-to-plant-LI1054524-9972a79.jpg?resize=768,512" alt="Professional gardener's hands planting seedling in soil" loading="lazy">
+                <div class="card-content"><h3>Start Simple</h3><p>Easy crops for beginners.</p><div class="expandable"><p>Try herbs like basil or veggies like radishes.</p></div></div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://www.tastingtable.com/img/gallery/10-absolute-best-gardening-tips-for-beginners/dont-underestimate-the-importance-of-soil-quality-1752000330.jpg" alt="Professional gloved hands planting in rich garden soil" loading="lazy">
+                <div class="card-content"><h3>Soil Care</h3><p>Compost & pH balance tips.</p><div class="expandable"><p>Test soil annually and add organic matter.</p></div></div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('active')">
+                <img src="https://homesteadandchill.com/wp-content/uploads/2024/03/garden-companion-planting-chart-guide-examples-raised-beds.jpg" alt="Professional raised bed with companion planting of vegetables and flowers" loading="lazy">
+                <div class="card-content"><h3>Water Smart & Companion Planting</h3><p>Best times & techniques.</p><div class="expandable"><p>Water deeply but infrequently to encourage roots. Use companion planting to deter pests.</p></div></div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>Advanced Tips</h3>
+            <p>Learn about companion planting to naturally deter pests and improve yields.</p>
+            <img src="https://homesteadandchill.com/wp-content/uploads/2024/03/garden-companion-planting-chart-guide-examples-raised-beds.jpg" alt="Professional gardener's raised bed layout with companion plants" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="page-section">
+    <div class="container">
+        <h2>Get in Touch</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your message or question..." rows="7" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="content-block">
+            <h3>Our Locations</h3>
+            <p>We operate from Kigali, Rwanda, with partners in Europe, Asia, and New Zealand. Reach us anytime – we're here to help!</p>
+            <img src="https://www.shutterstock.com/image-photo/portrait-smiling-man-posing-arms-crossed-modern-greenhouse-organically-grown-vegetables-ready-delivery" alt="Professional gardener in modern greenhouse ready for consultation" loading="lazy">
+            <p>Email: info@gardens.com | Phone: +250-123-4567</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Gardens – Growing Joyfully Together</p>
+    </div>
+</footer>
+
+<div id="backToTop">↑</div>
+
+<script>
+    document.getElementById('menu-toggle').onclick = () => {
+        document.getElementById('nav-menu').classList.toggle('active');
+    };
+
+    const pages = document.querySelectorAll('.page-section');
+    const navLinks = document.querySelectorAll('nav a[data-page], .btn[data-page]');
+
+    function showPage(pageId) {
+        pages.forEach(page => page.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('data-page') === pageId);
+        });
+
+        document.getElementById('nav-menu').classList.remove('active');
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage(link.getAttribute('data-page'));
+        });
+    });
+
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('show', window.scrollY > 300);
+    });
+    backToTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    document.getElementById('contactForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        alert('Thank you! Your message has been sent. 🌱');
+        e.target.reset();
+    });
+
+    showPage('home');
+</script>
+</body>
+</html>
